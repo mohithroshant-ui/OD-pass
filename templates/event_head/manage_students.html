@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassProof – Manage Students</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="session-warning" class="session-warning">⚠ Session expiring soon</div>
+  <div class="dashboard">
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header"><h2>🎓 PassProof</h2><span class="role-label" style="background:var(--event-head-color)">Event Head</span></div>
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="/event-head/dashboard"><span class="nav-icon">📅</span>My Events</a>
+        <a class="nav-item active"><span class="nav-icon">👥</span>Manage Students</a>
+      </nav>
+      <div class="sidebar-footer"><a class="nav-item logout" onclick="logout()"><span class="nav-icon">🚪</span>Logout</a></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><h1>Manage Students</h1></div>
+        <div class="topbar-right">
+          <button class="notif-bell" onclick="toggleNotifDropdown()">🔔<span class="notif-badge hidden">0</span></button>
+          <span style="font-size:0.85rem;color:var(--text-light)" id="user-name"></span>
+        </div>
+      </header>
+      <div class="notif-dropdown"><div class="notif-dropdown-header"><h3>Notifications</h3><button onclick="markAllRead()">Mark all read</button></div><div class="notif-list"></div></div>
+
+      <div class="content">
+        <!-- Add student -->
+        <div class="table-section" style="padding:20px 24px;margin-bottom:20px">
+          <div class="flex items-center gap-10" style="gap:12px">
+            <input class="search-input" id="add-roll-no" placeholder="Enter Roll Number..." style="flex:1">
+            <button class="btn btn-success" onclick="addStudent('{{ event_id }}')">+ Add Student</button>
+          </div>
+        </div>
+
+        <!-- Students Table -->
+        <div class="table-section">
+          <div class="table-header">
+            <h2>Student List</h2>
+            <a href="/event-head/dashboard" class="btn btn-outline">← Back to Events</a>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Roll No</th><th>Name</th><th>Department</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>initManageStudents('{{ event_id }}');</script>
+</body>
+</html>

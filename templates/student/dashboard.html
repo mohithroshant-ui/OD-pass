@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassProof – Student Portal</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="session-warning" class="session-warning">⚠ Session expiring soon</div>
+  <div class="student-layout">
+    <!-- Top Navbar (no sidebar for students) -->
+    <nav class="student-navbar">
+      <div class="brand">
+        <h2>🎓 Pass<span class="accent">Proof</span></h2>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link active" data-tab="records" onclick="switchTab('records','st-tabs');this.parentElement.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));this.classList.add('active')">My OD</a>
+        <a class="nav-link" data-tab="apply" onclick="switchTab('apply','st-tabs');this.parentElement.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));this.classList.add('active')">Apply OD</a>
+        <button class="notif-bell" onclick="toggleNotifDropdown()" style="margin-left:8px">🔔<span class="notif-badge hidden">0</span></button>
+        <a class="nav-link" onclick="logout()">Logout</a>
+      </div>
+    </nav>
+
+    <div class="notif-dropdown" style="top:60px"><div class="notif-dropdown-header"><h3>Notifications</h3><button onclick="markAllRead()">Mark all read</button></div><div class="notif-list"></div></div>
+
+    <div class="student-content">
+      <div style="margin-bottom:20px">
+        <h1 style="font-size:1.5rem;font-weight:800;color:var(--text-white);margin-bottom:4px" id="user-name-display">Student Portal</h1>
+        <p style="font-size:0.88rem;color:var(--text-light)" id="student-name"></p>
+      </div>
+
+      <!-- My OD Records Tab -->
+      <div id="panel-records" class="st-tabs-panel active">
+        <div id="od-records"></div>
+      </div>
+
+      <!-- Apply Individual OD Tab -->
+      <div id="panel-apply" class="st-tabs-panel">
+        <div class="table-section" style="padding:28px;background:var(--bg-card)">
+          <h2 style="margin-bottom:20px">📝 Apply Individual OD</h2>
+          <div class="dash-form-group">
+            <label>Reason*</label>
+            <textarea class="dash-textarea" id="od-reason" placeholder="Why do you need OD?"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="dash-form-group">
+              <label>OD Date*</label>
+              <input class="dash-input" id="od-date" type="date">
+            </div>
+            <div class="dash-form-group">
+              <label>Start Time*</label>
+              <input class="dash-input" id="od-start" type="time">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="dash-form-group">
+              <label>End Time*</label>
+              <input class="dash-input" id="od-end" type="time">
+            </div>
+            <div class="dash-form-group">
+              <label>Supporting Document (optional)</label>
+              <input class="dash-input" id="od-document" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              <p style="font-size:0.72rem;color:var(--text-light);margin-top:4px">PDF/JPG/PNG, max 5MB</p>
+            </div>
+          </div>
+          <button class="btn btn-lg" style="background:var(--student-color);color:#fff;margin-top:12px" onclick="applyIndividualOD()">📤 Submit OD Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline Modal -->
+  <div class="modal-overlay" id="timeline-modal">
+    <div class="modal" style="max-width:650px">
+      <div class="modal-header"><h3>Approval Timeline</h3><button class="modal-close" onclick="closeModal('timeline-modal')">✕</button></div>
+      <div class="modal-body" id="timeline-body"></div>
+    </div>
+  </div>
+
+  <!-- Pass Modal -->
+  <div class="modal-overlay" id="pass-modal">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-header"><h3>🎫 OD Pass</h3><button class="modal-close" onclick="closeModal('pass-modal')">✕</button></div>
+      <div class="modal-body" id="pass-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>
+    initStudentDashboard();
+    // Set min date to today for OD date input
+    const dateInput = document.getElementById('od-date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+    }
+  </script>
+</body>
+</html>

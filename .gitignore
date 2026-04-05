@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+
+# Flask
+instance/
+.webassets-cache
+
+# MongoDB
+*.db
+
+# Uploads (don't push user files)
+uploads/od_documents/*
+uploads/hod_letters/*
+!uploads/od_documents/.gitkeep
+!uploads/hod_letters/.gitkeep
+
+# Environment variables
+.env
+config.py
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Node modules (if any)
+node_modules/

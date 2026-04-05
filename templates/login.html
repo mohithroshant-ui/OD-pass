@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PassProof - Smart OD Management System for colleges. Login to manage On-Duty passes.">
+  <title>PassProof – Login</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-bg-shapes">
+      <div class="bg-shape"></div>
+      <div class="bg-shape"></div>
+      <div class="bg-shape"></div>
+      <div class="bg-shape"></div>
+      <div class="bg-shape"></div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-logo">
+        <h1>🎓 PassProof</h1>
+        <p class="subtitle">Smart OD Management System</p>
+      </div>
+
+      <div class="role-pills">
+        <button class="role-pill" data-role="student">Student</button>
+        <button class="role-pill" data-role="faculty">Faculty</button>
+        <button class="role-pill" data-role="event_head">Event Head</button>
+        <button class="role-pill" data-role="dept_head">Dept Head</button>
+        <button class="role-pill" data-role="hod">HOD</button>
+        <button class="role-pill" data-role="admin">Admin</button>
+      </div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label>Email / Roll No / Staff ID</label>
+          <div class="input-wrapper">
+            <span class="icon">✉</span>
+            <input id="login-email" class="form-input" type="text" placeholder="Enter your credentials" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <span class="icon">🔒</span>
+            <input id="login-password" class="form-input" type="password" placeholder="Enter password" required>
+            <button type="button" id="eye-toggle" class="eye-toggle">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-login">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/static/js/auth.js"></script>
+  <script>
+    // If already logged in, redirect
+    if (localStorage.getItem('pp_token') && localStorage.getItem('pp_role')) {
+      const role = localStorage.getItem('pp_role');
+      const dashboards = {admin:'/admin/dashboard',hod:'/hod/dashboard',dept_head:'/dept-head/dashboard',event_head:'/event-head/dashboard',faculty:'/faculty/dashboard',student:'/student/dashboard'};
+      if (dashboards[role]) window.location.href = dashboards[role];
+    }
+    initLoginPage();
+  </script>
+</body>
+</html>

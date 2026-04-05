@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassProof – Faculty</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="session-warning" class="session-warning">⚠ Session expiring soon</div>
+  <div class="dashboard">
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header"><h2>🎓 PassProof</h2><span class="role-label" style="background:var(--faculty-color)">Faculty</span></div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-tab="search" onclick="switchTab('search','fac-tabs')"><span class="nav-icon">🔍</span>Search OD</a>
+        <a class="nav-item" data-tab="summary" onclick="switchTab('summary','fac-tabs');loadClassSummary()"><span class="nav-icon">📋</span>Class Summary</a>
+      </nav>
+      <div class="sidebar-footer"><a class="nav-item logout" onclick="logout()"><span class="nav-icon">🚪</span>Logout</a></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><h1>Faculty Dashboard</h1></div>
+        <div class="topbar-right">
+          <button class="notif-bell" onclick="toggleNotifDropdown()">🔔<span class="notif-badge hidden">0</span></button>
+          <span style="font-size:0.85rem;color:var(--text-light)" id="user-name"></span>
+        </div>
+      </header>
+      <div class="notif-dropdown"><div class="notif-dropdown-header"><h3>Notifications</h3><button onclick="markAllRead()">Mark all read</button></div><div class="notif-list"></div></div>
+
+      <div class="content">
+        <!-- Search Tab -->
+        <div id="panel-search" class="fac-tabs-panel active">
+          <div class="table-section" style="padding:28px">
+            <h2 style="margin-bottom:20px">🔍 Verify OD Status</h2>
+            <div class="form-row" style="margin-bottom:16px">
+              <div class="dash-form-group">
+                <label>Roll Number</label>
+                <input class="dash-input" id="search-roll" placeholder="e.g. 22CS101">
+              </div>
+              <div class="dash-form-group">
+                <label>Or Pass ID</label>
+                <input class="dash-input" id="search-pass-id" placeholder="e.g. OD-2026-CS-0001">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="searchOD()">🔍 Search</button>
+          </div>
+          <div id="search-result"></div>
+        </div>
+
+        <!-- Class Summary Tab -->
+        <div id="panel-summary" class="fac-tabs-panel">
+          <div class="table-section">
+            <div class="table-header">
+              <h2>📋 Class Summary – <span id="summary-date"></span></h2>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Period</th><th>Time Slot</th><th>OD Count</th><th>View</th></tr></thead>
+              <tbody id="summary-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Period Detail Modal -->
+  <div class="modal-overlay" id="period-detail-modal">
+    <div class="modal" style="max-width:600px">
+      <div class="modal-header"><h3>Students on OD</h3><button class="modal-close" onclick="closeModal('period-detail-modal')">✕</button></div>
+      <div class="modal-body" id="period-detail-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>initFacultyDashboard();</script>
+</body>
+</html>

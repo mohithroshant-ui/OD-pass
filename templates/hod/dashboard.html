@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassProof – HOD Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="session-warning" class="session-warning">⚠ Session expiring soon</div>
+  <div class="dashboard">
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header"><h2>🎓 PassProof</h2><span class="role-label" style="background:var(--hod-color)">HOD</span></div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="/hod/dashboard"><span class="nav-icon">📋</span>Pending OD</a>
+        <a class="nav-item" href="/hod/analytics"><span class="nav-icon">📊</span>Analytics</a>
+        <a class="nav-item" href="/hod/audit-log"><span class="nav-icon">📜</span>Audit Log</a>
+        <a class="nav-item" href="/hod/export"><span class="nav-icon">📥</span>Export</a>
+      </nav>
+      <div class="sidebar-footer"><a class="nav-item logout" onclick="logout()"><span class="nav-icon">🚪</span>Logout</a></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><h1>HOD Dashboard</h1></div>
+        <div class="topbar-right">
+          <button class="notif-bell" onclick="toggleNotifDropdown()">🔔<span class="notif-badge hidden">0</span></button>
+          <span style="font-size:0.85rem;color:var(--text-light)" id="user-name"></span>
+        </div>
+      </header>
+      <div class="notif-dropdown"><div class="notif-dropdown-header"><h3>Notifications</h3><button onclick="markAllRead()">Mark all read</button></div><div class="notif-list"></div></div>
+
+      <div class="content">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning)">⏳</div><div class="stat-value" id="stat-pending">—</div><div class="stat-label">Pending Final Approval</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(5,150,105,0.1);color:var(--success)">✓</div><div class="stat-value" id="stat-approved-today">—</div><div class="stat-label">Approved Today</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(13,158,117,0.1);color:var(--hod-color)">📊</div><div class="stat-value" id="stat-month">—</div><div class="stat-label">Total This Month</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(37,99,235,0.1);color:var(--faculty-color)">🏢</div><div class="stat-value" id="stat-depts">—</div><div class="stat-label">Departments</div></div>
+        </div>
+
+        <div id="conflict-alerts"></div>
+
+        <div class="table-section">
+          <div class="table-header">
+            <h2>Pending Final Approval</h2>
+            <button class="btn btn-success" onclick="hodBulkApprove()">✓ Bulk Approve</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th style="width:40px"><input type="checkbox" onclick="document.querySelectorAll('.od-check').forEach(c=>c.checked=this.checked)"></th><th>Type</th><th>Student</th><th>Dept</th><th>Event/Reason</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="hod-pending-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Reject Modal -->
+  <div class="modal-overlay" id="reject-modal">
+    <div class="modal">
+      <div class="modal-header"><h3>Reject OD</h3><button class="modal-close" onclick="closeModal('reject-modal')">✕</button></div>
+      <form id="reject-form">
+        <div class="modal-body"><div class="dash-form-group"><label>Rejection Reason*</label><textarea class="dash-textarea" id="reject-reason" required></textarea></div></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('reject-modal')">Cancel</button><button type="submit" class="btn btn-danger">Reject</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>initHodDashboard();</script>
+</body>
+</html>

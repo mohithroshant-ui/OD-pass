@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassProof – Export</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="session-warning" class="session-warning">⚠ Session expiring soon</div>
+  <div class="dashboard">
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header"><h2>🎓 PassProof</h2><span class="role-label" style="background:var(--hod-color)">HOD</span></div>
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="/hod/dashboard"><span class="nav-icon">📋</span>Pending OD</a>
+        <a class="nav-item" href="/hod/analytics"><span class="nav-icon">📊</span>Analytics</a>
+        <a class="nav-item" href="/hod/audit-log"><span class="nav-icon">📜</span>Audit Log</a>
+        <a class="nav-item active" href="/hod/export"><span class="nav-icon">📥</span>Export</a>
+      </nav>
+      <div class="sidebar-footer"><a class="nav-item logout" onclick="logout()"><span class="nav-icon">🚪</span>Logout</a></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><h1>Export Reports</h1></div>
+        <div class="topbar-right">
+          <button class="notif-bell" onclick="toggleNotifDropdown()">🔔<span class="notif-badge hidden">0</span></button>
+          <span style="font-size:0.85rem;color:var(--text-light)" id="user-name"></span>
+        </div>
+      </header>
+      <div class="notif-dropdown"><div class="notif-dropdown-header"><h3>Notifications</h3><button onclick="markAllRead()">Mark all read</button></div><div class="notif-list"></div></div>
+
+      <div class="content">
+        <div class="table-section" style="padding:28px">
+          <h2 style="margin-bottom:20px">📥 Export OD Records</h2>
+          <div class="form-row">
+            <div class="dash-form-group"><label>Department</label><input class="dash-input" id="export-dept" placeholder="e.g. CSE"></div>
+            <div class="dash-form-group"><label>OD Type</label><select class="dash-select" id="export-type"><option value="">All</option><option value="event">Event</option><option value="individual">Individual</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="dash-form-group"><label>Status</label><select class="dash-select" id="export-status"><option value="">All</option><option value="pending">Pending</option><option value="dept_approved">Dept Approved</option><option value="hod_approved">HOD Approved</option><option value="rejected">Rejected</option></select></div>
+            <div class="dash-form-group"><label>From Date</label><input class="dash-input" id="export-from" type="date"></div>
+          </div>
+          <div class="form-row">
+            <div class="dash-form-group"><label>To Date</label><input class="dash-input" id="export-to" type="date"></div>
+            <div></div>
+          </div>
+          <div class="btn-group" style="margin-top:20px">
+            <button class="btn btn-primary btn-lg" onclick="exportData('excel')">📊 Export Excel</button>
+            <button class="btn btn-danger btn-lg" onclick="exportData('pdf')">📄 Export PDF</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>initHodExport();</script>
+</body>
+</html>

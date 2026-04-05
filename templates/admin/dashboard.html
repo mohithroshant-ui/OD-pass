@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassProof – Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="session-warning" class="session-warning">⚠ Your session will expire in 15 minutes</div>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🎓 PassProof</h2>
+        <span class="role-label" style="background:var(--admin-color)">Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="switchTab('users','admin-tabs');loadUsers()"><span class="nav-icon">📊</span>Dashboard</a>
+        <a class="nav-item" onclick="switchTab('bulk','admin-tabs')"><span class="nav-icon">📤</span>Bulk Upload</a>
+        <a class="nav-item" onclick="openModal('create-user-modal')"><span class="nav-icon">➕</span>Create User</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="nav-item logout" onclick="logout()"><span class="nav-icon">🚪</span>Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <h1>Admin Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-bell" onclick="toggleNotifDropdown()">🔔<span class="notif-badge hidden">0</span></button>
+          <span style="font-size:0.85rem;color:var(--text-light)" id="user-name">Admin</span>
+        </div>
+      </header>
+
+      <div class="notif-dropdown"><div class="notif-dropdown-header"><h3>Notifications</h3><button onclick="markAllRead()">Mark all read</button></div><div class="notif-list"></div></div>
+
+      <div class="content">
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="stat-card" style="--accent:var(--admin-color)"><div class="stat-card::before" style="background:var(--admin-color)"></div><div class="stat-icon" style="background:rgba(220,38,38,0.1);color:var(--admin-color)">👥</div><div class="stat-value" id="stat-total">—</div><div class="stat-label">Total Users</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(5,150,105,0.1);color:var(--success)">✓</div><div class="stat-value" id="stat-active">—</div><div class="stat-label">Active Users</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(124,58,237,0.1);color:var(--student-color)">🎓</div><div class="stat-value" id="stat-students">—</div><div class="stat-label">Total Students</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(37,99,235,0.1);color:var(--faculty-color)">👨‍🏫</div><div class="stat-value" id="stat-staff">—</div><div class="stat-label">Total Staff</div></div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="panel-users" class="admin-tabs-panel active">
+          <div class="table-section">
+            <div class="table-header">
+              <h2>User Management</h2>
+              <div class="table-actions">
+                <select class="filter-select" id="filter-role" onchange="loadUsers()">
+                  <option value="">All Roles</option>
+                  <option value="student">Student</option>
+                  <option value="faculty">Faculty</option>
+                  <option value="event_head">Event Head</option>
+                  <option value="dept_head">Dept Head</option>
+                  <option value="hod">HOD</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <input class="search-input" id="search-users" placeholder="Search users..." oninput="loadUsers()">
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+            <div class="pagination" id="users-pagination"></div>
+          </div>
+        </div>
+
+        <!-- Bulk Upload Tab -->
+        <div id="panel-bulk" class="admin-tabs-panel">
+          <div class="table-section" style="padding:28px">
+            <h2 style="margin-bottom:20px">Bulk Upload</h2>
+            <div class="form-row" style="margin-bottom:20px">
+              <div class="dash-form-group">
+                <label>Upload Type</label>
+                <select class="dash-select" id="bulk-type"><option value="student">Students</option><option value="staff">Staff</option></select>
+              </div>
+              <div class="dash-form-group">
+                <label>Excel File (.xlsx)</label>
+                <input type="file" id="bulk-file" accept=".xlsx,.xls" class="dash-input">
+              </div>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:16px">
+              <strong>Students:</strong> Columns: roll_no, name, department, year, dob<br>
+              <strong>Staff:</strong> Columns: staff_id, name, email, department, role
+            </p>
+            <button class="btn btn-primary" onclick="bulkUpload()">📤 Upload & Process</button>
+            <div id="bulk-errors" style="margin-top:16px"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create User Modal -->
+  <div class="modal-overlay" id="create-user-modal">
+    <div class="modal">
+      <div class="modal-header"><h3>Create User</h3><button class="modal-close" onclick="closeModal('create-user-modal')">✕</button></div>
+      <div class="modal-body">
+        <div class="form-row"><div class="dash-form-group"><label>Name*</label><input class="dash-input" id="cu-name"></div><div class="dash-form-group"><label>Email*</label><input class="dash-input" id="cu-email" type="email"></div></div>
+        <div class="form-row"><div class="dash-form-group"><label>Password*</label><input class="dash-input" id="cu-password" type="password"></div><div class="dash-form-group"><label>Role*</label><select class="dash-select" id="cu-role"><option value="student">Student</option><option value="faculty">Faculty</option><option value="event_head">Event Head</option><option value="dept_head">Dept Head</option><option value="hod">HOD</option><option value="admin">Admin</option></select></div></div>
+        <div class="form-row"><div class="dash-form-group"><label>Department*</label><input class="dash-input" id="cu-department"></div><div class="dash-form-group"><label>Staff ID</label><input class="dash-input" id="cu-staffid"></div></div>
+        <div class="form-row"><div class="dash-form-group"><label>Roll No</label><input class="dash-input" id="cu-rollno"></div><div class="dash-form-group"><label>Year</label><input class="dash-input" id="cu-year"></div></div>
+        <div class="dash-form-group"><label>DOB (DDMMYYYY)</label><input class="dash-input" id="cu-dob"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('create-user-modal')">Cancel</button><button class="btn btn-primary" onclick="createUser()">Create</button></div>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal-overlay" id="edit-user-modal">
+    <div class="modal">
+      <div class="modal-header"><h3>Edit User</h3><button class="modal-close" onclick="closeModal('edit-user-modal')">✕</button></div>
+      <form id="edit-user-form">
+        <div class="modal-body">
+          <div class="dash-form-group"><label>Name</label><input class="dash-input" id="eu-name"></div>
+          <div class="dash-form-group"><label>Email</label><input class="dash-input" id="eu-email" type="email"></div>
+          <div class="dash-form-group"><label>Department</label><input class="dash-input" id="eu-department"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('edit-user-modal')">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script>initAdminDashboard();</script>
+</body>
+</html>
